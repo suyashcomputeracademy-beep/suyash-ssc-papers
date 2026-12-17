@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>१० वी बोर्ड सराव पेपर - सुयश कॉम्प्युटर</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Sans Devanagari", Arial, sans-serif;
+      background: linear-gradient(135deg, #0b3c78 0%, #165bb0 100%);
+      margin: 0;
+      padding: 18px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: #ffffff;
+      max-width: 430px;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+    }
+    .header {
+      background: #ff9800;
+      color: #0b2545;
+      padding: 18px 22px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .body {
+      padding: 22px;
+    }
+    .info {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.55;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0b3c78;
+      margin-top: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #0b6efd;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      background: #0b6efd;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover {
+      background: #0856c7;
+    }
+    .next-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      background: #f0f7ff;
+      border: 1px solid #b6d4fe;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .next-box a {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 16px;
+      background: #198754;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .footer {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>१० वी बोर्ड सराव प्रश्नपत्रिका</h1>
+      <p>Model Question Paper &amp; Model Answer Sheet</p>
+    </div>
+
+    <div class="body">
+      <p class="info">
+        सर्व विषयांचे सराव पेपर आणि मॉडेल आन्सर शीट पाहण्यासाठी खाली आपले <strong>नाव</strong> आणि <strong>मोबाईल नंबर</strong> भरा.
+      </p>
+
+      <form id="paperForm">
+        <label for="studentName">विद्यार्थ्याचे नाव</label>
+        <input
+          type="text"
+          id="studentName"
+          required
+          placeholder="उदा. रोहन कदम"
+        />
+
+        <label for="mobileNumber">मोबाईल नंबर (१० अंक)</label>
+        <input
+          type="tel"
+          id="mobileNumber"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          inputmode="numeric"
+          required
+          placeholder="उदा. 9876543210"
+        />
+
+        <button type="submit">WhatsApp वर पाठवा व पेपर पहा</button>
+      </form>
+
+      <div class="next-box" id="nextBox">
+        <div>तुम्ही थेट पेपर लिंकवर न गेल्यास खालील बटणावर क्लिक करा:</div>
+        <a id="directPaperBtn" href="#" target="_blank" rel="noopener">पेपर व आन्सर शीट उघडा</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <strong>सुयश कॉम्प्युटर</strong><br />
+      (वृंदावन पब्लिक स्कूल जवळ) माणिक नगर, नांदेड<br />
+      संपर्क: 9766015699
+    </div>
+  </div>
+
+  <script>
+    const ACADEMY_WHATSAPP = "919766015699";
+    const PAPER_LINK = "https://mkcledu-my.sharepoint.com/personal/mkclsupport_mkcl_org/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fmkclsupport%5Fmkcl%5Forg%2FDocuments%2FSSC%2DHSC%20Model%20Paper%20Set&ga=1";
+
+    const form = document.getElementById("paperForm");
+    const nextBox = document.getElementById("nextBox");
+    const directPaperBtn = document.getElementById("directPaperBtn");
+
+    directPaperBtn.href = PAPER_LINK;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("studentName").value.trim();
+      const mobile = document.getElementById("mobileNumber").value.trim();
+
+      const message = encodeURIComponent(
+        `नमस्कार सुयश कॉम्प्युटर,\n१० वी बोर्ड सराव पेपरसाठी माहिती:\nनाव: ${name}\nमोबाईल नंबर: ${mobile}`
+      );
+
+      const waUrl = `https://wa.me/${ACADEMY_WHATSAPP}?text=${message}`;
+      nextBox.style.display = "block";
+
+      // WhatsApp मेसेज उघडण्याचा प्रयत्न
+      const waWin = window.open(waUrl, "_blank", "noopener");
+
+      // थोड्या वेळात मुख्य पेपर लिंकवर जाणे
+      setTimeout(() => {
+        if (!waWin) {
+          window.location.href = PAPER_LINK;
+        } else {
+          window.location.href = PAPER_LINK;
+        }
+      }, 600);
+    });
+  </script>
+</body>
+</html>
